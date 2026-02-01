@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>University Portal (Microservices Demo)</h2>
+
+    <h3>Add Student</h3>
+    <input type="text" id="sid" placeholder="Student ID">
+    <input type="text" id="sname" placeholder="Name">
+    <button onclick="addStudent()">Submit</button>
+
+    <h3>Search Student</h3>
+    <input type="text" id="searchId" placeholder="Enter ID">
+    <button onclick="getStudent()">Search</button>
+    <p id="result"></p>
+
+    <script>
+       
+        async function addStudent() {
+            const id = document.getElementById('sid').value;
+            const name = document.getElementById('sname').value;
+            await fetch('/api/student', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({id, name})
+            });
+            alert("Saved!");
+        }
+
+        async function getStudent() {
+            const id = document.getElementById('searchId').value;
+            const res = await fetch('/api/student/' + id);
+            const data = await res.json();
+            document.getElementById('result').innerText = JSON.stringify(data);
+        }
+    </script>
+</body>
+</html>
